@@ -26,15 +26,18 @@ jobs:
         with:
           reviewdog_version: v0.21.2
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
       - name: Set up node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
       - name: install Dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Execute textlint
-        run: npx textlint -f checkstyle sample.tex | reviewdog -f=checkstyle -name="textlint" -reporter="github-pr-review"
+        run: pnpm exec textlint -f checkstyle sample.tex | reviewdog -f=checkstyle -name="textlint" -reporter="github-pr-review"
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
