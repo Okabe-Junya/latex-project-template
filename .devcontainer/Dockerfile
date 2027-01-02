@@ -1,4 +1,4 @@
-FROM paperist/texlive-ja:debian@sha256:cc82e975855b858b699be1e037343ff158875c2bc50aa898864edeb1f95f7276
+FROM paperist/texlive-ja:debian@sha256:0caa514ec1c102f22b653779cfed08c718457fef6e9ed0e855c0b6c187e762b1
 
 ARG USERNAME=user-name-goes-here
 ARG USER_UID=1000
