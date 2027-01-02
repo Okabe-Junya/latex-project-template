@@ -1,0 +1,6 @@
+overrides:
+  "textlint>glob": ^15.0.14
+# Already locked on main when these were under a day old; without this pnpm's
+# default minimumReleaseAge would downgrade them.
+minimumReleaseAgeExclude:
+  - js-yaml@3.16.1 || 4.4.1 || 5.7.0
